@@ -123,3 +123,15 @@ select * from products;
 
 -- order creation is logged in `order_log`.
 select * from order_log;
+
+-- BONUS TASK 3
+explain analyze
+select
+    oi.order_id,
+    p.product_name,
+    oi.quantity,
+    oi.price,
+    oi.quantity * oi.price as item_total
+from order_items oi
+join products p on oi.product_id = p.product_id
+where oi.order_id = 1;
